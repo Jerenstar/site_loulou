@@ -1,0 +1,51 @@
+---
+// Une boîte d'allumettes : le tiroir derrière, l'étui illustré devant.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { lien } from '../lien';
+
+interface Props {
+  projet: CollectionEntry<'projets'>;
+  rang: number;
+  // Sans légende, quand le titre est déjà écrit et lié à côté
+  seule?: boolean;
+}
+const { projet, rang, seule = false } = Astro.props;
+const { titre, type, etiquette, allumette, fond } = projet.data;
+// Légères irrégularités pour que les allumettes ne soient pas alignées au cordeau
+const hauteurs = [10, 4, 13, 7, 2, 11, 6, 14, 5, 9];
+---
+
+<a
+  class="boite"
+  href={lien(`/projets/${projet.id}/`)}
+  style={`--rang:${rang};--fond:${fond}`}
+  tabindex={seule ? -1 : undefined}
+  aria-hidden={seule ? 'true' : undefined}
+>
+  <span class="objet">
+    <svg class="tiroir" viewBox="0 0 220 300" aria-hidden="true">
+      <rect width="220" height="300" fill="#c9b48c" />
+      <rect x="9" y="9" width="202" height="291" fill="#8d7750" />
+      {
+        hauteurs.map((h, i) => {
+          const x = 16 + i * 19.3;
+          const y = 16 + ((h + rang * 3) % 15);
+          return (
+            <>
+              <rect x={x + 3} y={y + 12} width="9" height="280" fill="#f0dfba" />
+              <rect x={x + 9} y={y + 12} width="3" height="280" fill="#d3bd90" />
+              <rect x={x} y={y} width="15" height="25" rx="7.5" fill={allumette} />
+            </>
+          );
+        })
+      }
+      <rect x="9" y="9" width="202" height="7" fill="#000" opacity=".22" />
+    </svg>
+    <span class="etui">
+      <Image src={etiquette} alt="" widths={[320, 480, 720]} sizes="(max-width: 800px) 52vw, 360px" loading="eager" />
+      <span class="grattoir"></span>
+    </span>
+  </span>
+  {!seule && <span class="legende"><strong>{titre}</strong><span>{type}</span></span>}
+</a>

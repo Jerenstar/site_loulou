@@ -1,0 +1,44 @@
+---
+import { getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Boite from '../../components/Boite.astro';
+import Visuel from '../../components/Visuel.astro';
+
+export async function getStaticPaths() {
+  const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+  return projets.map((projet, i) => ({
+    params: { id: projet.id },
+    props: { projet, autres: [...projets.slice(i + 1), ...projets.slice(0, i)] },
+  }));
+}
+
+const { projet, autres } = Astro.props;
+const { titre, type, supports, outils, annee, resume, fond, encre, visuels } = projet.data;
+const { Content } = await render(projet);
+const partage = await getImage({ src: visuels[0].image, width: 1200, format: 'jpg' });
+---
+
+<Base titre={titre} description={resume} partage={partage.src}>
+  <article>
+    <header class="tete" style={`--fond:${fond};--encre:${encre}`}>
+      <h1 class="lignes">{titre}</h1>
+      <div class="details">
+        <div class="recit"><Content /></div>
+        <dl>
+          <div><dt>Type</dt><dd>{type}</dd></div>
+          <div><dt>Supports</dt><dd>{supports}</dd></div>
+          <div><dt>Outils</dt><dd>{outils}</dd></div>
+          <div><dt>Année</dt><dd>{annee}</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="planches">
+      {visuels.map((v, i) => <Visuel {...v} prioritaire={i === 0} />)}
+    </div>
+  </article>
+  <aside class="suite">
+    <h2 class="titre">Autres projets</h2>
+    <div class="boites">{autres.map((p, i) => <Boite projet={p} rang={i} />)}</div>
+  </aside>
+</Base>

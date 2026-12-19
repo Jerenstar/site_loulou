@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Boite from '../components/Boite.astro';
+import banniere from '../assets/banniere.jpg';
+import { site } from '../site';
+import { lien } from '../lien';
+
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+
+<Base description="Identités visuelles et création typographique par Louise Bouniol, Jolies choses studio, à Lyon.">
+  <section class="intro">
+    <h1 class="lignes">
+      Direction artistique, identités visuelles et création typographique à {site.ville}.
+    </h1>
+  </section>
+
+  <section id="projets" class="pile" aria-label="Projets">
+    {
+      projets.map((projet, i) => (
+        <article>
+          <Boite projet={projet} rang={i} seule />
+          <div class="mot">
+            <h2><a href={lien(`/projets/${projet.id}/`)}>{projet.data.titre}</a></h2>
+            <p class="genre">{projet.data.type}</p>
+            <p>{projet.data.accueil}</p>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section id="a-propos" class="apropos">
+    <Image
+      src={banniere}
+      alt="Motif rouge de cœurs au trait, chacun portant un œil en son centre."
+      widths={[1400, 2400, 3840]}
+      sizes="(max-width: 800px) 250vw, 100vw"
+    />
+    <div class="texte">
+      <h2 class="titre">À propos</h2>
+      <div>
+        <p>
+          Belles lignes, vieilles affiches, papeterie, boîtes d’allumettes, ex-voto : {site.studio} est né de
+          ce goût pour les beaux objets.
+        </p>
+        <p>Louise Bouniol y mène des projets de design graphique depuis {site.ville}, en indépendant.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="titre">Contact</h2>
+    <div class="liens">
+      {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+      <a href={site.behance} target="_blank" rel="noopener">Écrire sur Behance <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Base>

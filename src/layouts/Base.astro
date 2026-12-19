@@ -1,0 +1,90 @@
+---
+import '@fontsource-variable/host-grotesk/wght.css';
+import '../styles/global.css';
+import { site } from '../site';
+import { lien } from '../lien';
+
+interface Props {
+  titre?: string;
+  description: string;
+  partage?: string;
+}
+const { titre, description, partage } = Astro.props;
+const complet = titre ? `${titre}, ${site.nom}` : `${site.nom}, direction artistique à ${site.ville}`;
+const [prenom, nom] = site.nom.split(' ');
+const imagePartage = partage && Astro.site ? new URL(partage, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{complet}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={complet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {imagePartage && <meta property="og:image" content={imagePartage} />}
+    <link rel="icon" href={lien('/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <a class="nom" href={lien('/')} aria-label={`${site.nom}, accueil`}>
+        <span>{prenom}</span><span>{nom}</span>
+      </a>
+    </header>
+    <nav class="menu" aria-label="Navigation principale">
+      <a href={lien('/#projets')}>Projets</a>
+      <a href={lien('/#a-propos')}>À propos</a>
+      <a href={lien('/#contact')}>Contact</a>
+      <span class="lieu">{site.studio}, {site.ville}</span>
+    </nav>
+    <main id="contenu">
+      <slot />
+    </main>
+    <footer class="pied">
+      <span>© {new Date().getFullYear()} {site.nom}</span>
+      <a href="#contenu">Haut de page</a>
+    </footer>
+    <script>
+      // Les vidéos ne jouent que lorsqu'elles sont visibles, et jamais d'elles-mêmes
+      // si la personne a demandé moins d'animations.
+      const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const arretees = new WeakSet<HTMLVideoElement>();
+      const vue = new IntersectionObserver(
+        (entrees) => {
+          for (const { target, isIntersecting } of entrees) {
+            const video = target as HTMLVideoElement;
+            if (!isIntersecting) video.pause();
+            else if (!calme && !arretees.has(video)) video.play().catch(() => {});
+          }
+        },
+        { threshold: 0.2 },
+      );
+      for (const video of document.querySelectorAll('video')) {
+        const bouton = video.parentElement?.querySelector('button');
+        const libelle = () => {
+          if (bouton) bouton.textContent = video.paused ? 'Lecture' : 'Pause';
+        };
+        video.addEventListener('play', libelle);
+        video.addEventListener('pause', libelle);
+        libelle();
+        if (bouton) {
+          bouton.hidden = false;
+          bouton.addEventListener('click', () => {
+            if (video.paused) {
+              arretees.delete(video);
+              video.play();
+            } else {
+              arretees.add(video);
+              video.pause();
+            }
+          });
+        }
+        vue.observe(video);
+      }
+    </script>
+  </body>
+</html>

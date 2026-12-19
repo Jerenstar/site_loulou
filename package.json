@@ -1,0 +1,14 @@
+{
+  "name": "louise-bouniol",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@fontsource-variable/host-grotesk": "5.3.1",
+    "astro": "7.5.2",
+    "sharp": "^0.34.0"
+  }
+}
