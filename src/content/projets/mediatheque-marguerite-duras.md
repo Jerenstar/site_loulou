@@ -6,7 +6,6 @@ outils: Photoshop, Illustrator
 annee: 2022
 ordre: 4
 resume: Une grille stricte, coloriée par-dessus les lignes.
-accueil: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus, suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor.
 fond: "#76b370"
 encre: "#111111"
 allumette: "#e8382f"

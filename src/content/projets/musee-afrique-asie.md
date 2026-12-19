@@ -6,7 +6,6 @@ outils: Photoshop, Illustrator
 annee: 2022
 ordre: 5
 resume: Une exposition fictive sur le Japon, gravée en noir et corail.
-accueil: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus, suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor.
 fond: "#de583b"
 encre: "#111111"
 allumette: "#111111"

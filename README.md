@@ -23,7 +23,7 @@ L'adresse est détectée automatiquement, que le site soit servi sous `/nom-du-d
 En local, relancer `docker compose up -d --build` après chaque modification.
 
 - **Ajouter un projet** : déposer les images dans `src/assets/projets/` et l'étiquette de la boîte (format 220 × 300) dans `src/assets/boites/`, puis copier un fichier de `src/content/projets/` et l'adapter. Le nom du fichier devient l'adresse de la page.
-- **Paragraphe à côté de la boîte, sur l'accueil** : champ `accueil` (lorem ipsum pour le moment).
+- **Description d'un projet** : le texte sous les `---` de son fichier dans `src/content/projets/`. Il s'affiche à côté de la boîte sur l'accueil et en haut de la page du projet.
 - **Ordre des projets** : champ `ordre`.
 - **Couverture** : premier élément de `visuels`.
 - **Vidéos** : fichier MP4 dans `public/videos/`, avec une image fixe dans `image`.

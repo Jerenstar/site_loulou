@@ -13,8 +13,6 @@ const projets = defineCollection({
       annee: z.number(),
       ordre: z.number(),
       resume: z.string(),
-      // Paragraphe affiché à côté de la boîte sur l'accueil
-      accueil: z.string(),
       // Couleurs du projet : fond, texte posé dessus, bout des allumettes
       fond: z.string(),
       encre: z.string(),

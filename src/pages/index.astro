@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Boite from '../components/Boite.astro';
 import banniere from '../assets/banniere.jpg';
@@ -8,6 +8,10 @@ import { site } from '../site';
 import { lien } from '../lien';
 
 const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+// La description du projet (corps du fichier .md) sert aussi sur l'accueil
+const entrees = await Promise.all(
+  projets.map(async (projet) => ({ projet, Description: (await render(projet)).Content })),
+);
 ---
 
 <Base description="Identités visuelles et création typographique par Louise Bouniol, Jolies choses studio, à Lyon.">
@@ -19,13 +23,13 @@ const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b
 
   <section id="projets" class="pile" aria-label="Projets">
     {
-      projets.map((projet, i) => (
+      entrees.map(({ projet, Description }, i) => (
         <article>
           <Boite projet={projet} rang={i} seule />
           <div class="mot">
             <h2><a href={lien(`/projets/${projet.id}/`)}>{projet.data.titre}</a></h2>
             <p class="genre">{projet.data.type}</p>
-            <p>{projet.data.accueil}</p>
+            <Description />
           </div>
         </article>
       ))

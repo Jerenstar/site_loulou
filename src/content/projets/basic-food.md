@@ -6,7 +6,6 @@ outils: Photoshop
 annee: 2022
 ordre: 1
 resume: Une carte par aliment, quatre couleurs et un trait noir épais.
-accueil: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus, suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor.
 fond: "#ff7300"
 encre: "#111111"
 allumette: "#00a86d"

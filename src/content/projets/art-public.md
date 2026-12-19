@@ -6,7 +6,6 @@ outils: Photoshop, Illustrator
 annee: 2022
 ordre: 3
 resume: Les œuvres en plein air d’Ivry-sur-Seine, reliées par des parcours de couleur.
-accueil: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus, suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor.
 fond: "#ff57bd"
 encre: "#111111"
 allumette: "#ff57bd"

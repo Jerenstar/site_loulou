@@ -6,7 +6,6 @@ outils: Glyphs, Illustrator
 annee: 2022
 ordre: 2
 resume: Un alphabet latin dessiné sous l’influence de l’hébreu et de l’arabe.
-accueil: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus, suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor.
 fond: "#003bd1"
 encre: "#ffffff"
 allumette: "#003bd1"
