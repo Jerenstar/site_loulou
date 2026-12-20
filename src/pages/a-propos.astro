@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import banniere from '../assets/banniere.jpg';
+import { site } from '../site';
+import { lien } from '../lien';
+---
+
+<Base
+  titre="À propos"
+  description={`Louise Bouniol, directrice artistique et graphiste indépendante à ${site.ville}, fondatrice de ${site.studio} : identités visuelles, logos, typographie et print.`}
+>
+  <header class="tete" style="--fond:var(--rouge);--encre:#111">
+    <h1 class="lignes">Directrice artistique et graphiste à {site.ville}.</h1>
+  </header>
+  <Image
+    class="banniere"
+    src={banniere}
+    alt="Motif rouge de cœurs au trait, chacun portant un œil en son centre."
+    widths={[1400, 2400, 3840]}
+    sizes="(max-width: 800px) 250vw, 100vw"
+  />
+
+  <div class="rubriques">
+    <section class="rubrique">
+      <h2>Le studio</h2>
+      <div class="texte">
+        <p>
+          Je m’appelle Louise Bouniol. Je suis directrice artistique et graphiste indépendante, installée à{' '}
+          {site.ville}, et je signe mes projets sous le nom de {site.studio}.
+        </p>
+        <p>
+          Le studio est né d’un goût pour les beaux objets : les belles lignes, les vieilles affiches, la
+          papeterie, les boîtes d’allumettes, les ex-voto. Des choses modestes, dessinées avec soin, qu’on
+          garde longtemps.
+        </p>
+      </div>
+    </section>
+
+    <section class="rubrique">
+      <h2>La démarche</h2>
+      <div class="texte">
+        <p>
+          Chaque projet de design graphique commence par une idée simple, que l’on peut résumer en une
+          phrase : une grille de rayonnages pour une médiathèque, des chemins de couleur pour un parcours
+          d’art public, une carte et une couleur par aliment. Cette idée guide ensuite tout le reste, du
+          logo jusqu’aux affiches.
+        </p>
+        <p>
+          J’aime que le dessin reste visible : un trait épais, une linogravure qui laisse des accidents
+          d’encrage, une lettre qui emprunte à une autre écriture. Une identité visuelle doit être reconnue
+          au premier coup d’œil, mais elle peut aussi avoir de la personnalité.
+        </p>
+      </div>
+    </section>
+
+    <section class="rubrique">
+      <h2>Ce que je fais</h2>
+      <div class="texte">
+        <p>
+          Direction artistique, création de logo, identité visuelle et charte graphique, création
+          typographique, affiches, édition et supports imprimés. Je travaille pour des lieux culturels, des
+          associations, des commerces et des marques, à {site.ville} et ailleurs.
+        </p>
+        <p>
+          Je dessine sur Illustrator et Photoshop, et sur Glyphs pour les caractères typographiques.{' '}
+          <a href={lien('/prestations/')}>Voir le détail des prestations</a> ou{' '}
+          <a href={lien('/#projets')}>parcourir les projets</a>.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <Contact />
+</Base>

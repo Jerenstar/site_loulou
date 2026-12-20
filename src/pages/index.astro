@@ -1,9 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Boite from '../components/Boite.astro';
-import banniere from '../assets/banniere.jpg';
+import Contact from '../components/Contact.astro';
 import { site } from '../site';
 import { lien } from '../lien';
 
@@ -14,7 +13,7 @@ const entrees = await Promise.all(
 );
 ---
 
-<Base description="Identités visuelles et création typographique par Louise Bouniol, Jolies choses studio, à Lyon.">
+<Base description={`Louise Bouniol, directrice artistique et graphiste à ${site.ville} : création de logo, identité visuelle, typographie et print.`}>
   <section class="intro">
     <h1 class="lignes">
       Direction artistique, identités visuelles et création typographique à {site.ville}.
@@ -36,30 +35,5 @@ const entrees = await Promise.all(
     }
   </section>
 
-  <section id="a-propos" class="apropos">
-    <Image
-      src={banniere}
-      alt="Motif rouge de cœurs au trait, chacun portant un œil en son centre."
-      widths={[1400, 2400, 3840]}
-      sizes="(max-width: 800px) 250vw, 100vw"
-    />
-    <div class="texte">
-      <h2 class="titre">À propos</h2>
-      <div>
-        <p>
-          Belles lignes, vieilles affiches, papeterie, boîtes d’allumettes, ex-voto : {site.studio} est né de
-          ce goût pour les beaux objets.
-        </p>
-        <p>Louise Bouniol y mène des projets de design graphique depuis {site.ville}, en indépendant.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <h2 class="titre">Contact</h2>
-    <div class="liens">
-      {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
-      <a href={site.behance} target="_blank" rel="noopener">Écrire sur Behance <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
+  <Contact />
 </Base>

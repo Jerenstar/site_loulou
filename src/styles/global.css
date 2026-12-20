@@ -149,19 +149,23 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 2px
 }
 .visuel button:hover { background: #111; color: #fff; }
 
-/* À propos */
-.apropos { border-top: 2px solid; }
-.apropos > img { width: 100%; min-height: 150px; object-fit: cover; object-position: left; }
-.apropos .texte {
+/* Pages À propos et Prestations : un titre à gauche, le texte à droite */
+.banniere { width: 100%; min-height: 150px; object-fit: cover; object-position: left; }
+.rubrique {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 28px;
-  padding: clamp(28px, 4vw, 72px) var(--marge) clamp(48px, 7vw, 130px);
-  background: var(--rouge);
-  color: #111;
+  padding: clamp(28px, 4vw, 72px) var(--marge) clamp(36px, 5vw, 96px);
+  border-top: 2px solid;
 }
-.apropos p { font-size: clamp(22px, 2.3vw, 42px); line-height: 1.25; letter-spacing: -.015em; text-wrap: pretty; }
-.apropos p + p { margin-top: 1em; }
+.rubriques > .rubrique:first-child { border-top: 0; }
+.rubrique h2 { font-size: clamp(28px, 3.6vw, 72px); font-weight: 600; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.numero { display: block; font-size: .45em; letter-spacing: 0; margin-bottom: .4em; }
+.rubrique .texte { max-width: 34em; font-size: clamp(19px, 1.5vw, 26px); line-height: 1.4; text-wrap: pretty; }
+.rubrique p + p { margin-top: 1em; }
+.rubrique .exemples { font-size: .8em; }
+.menu a[aria-current] { text-decoration: underline; }
+.contact { border-top: 2px solid; }
 
 /* Contact */
 .contact {
@@ -214,7 +218,7 @@ dl > div:first-child { border-top: 2px solid; }
   }
   .visuel button:not([hidden]) { position: static; display: block; margin-left: auto; padding-inline: var(--marge); border: 0; }
   .boites .boite { flex: 0 0 min(52vw, 260px); scroll-snap-align: start; }
-  .apropos .texte, .contact, .details { grid-template-columns: minmax(0, 1fr); }
+  .rubrique, .contact, .details { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../site';
+import { lien } from '../lien';
+
+const projets = await getCollection('projets');
+const titre = (id: string) => projets.find((p) => p.id === id)?.data.titre ?? id;
+
+// Chaque prestation renvoie vers les projets qui l'illustrent
+const prestations = [
+  {
+    id: 'logo',
+    nom: 'Création de logo',
+    textes: [
+      `Un logo doit se reconnaître en un instant, sur une enseigne comme sur une icône d’application. Graphiste à ${site.ville}, je dessine des logos sur mesure : logotype, monogramme, symbole ou lettrage, pensés pour votre activité plutôt que tirés d’un modèle.`,
+      `La création de logo commence par une discussion sur ce que vous faites et sur ce qui vous distingue. Je propose ensuite plusieurs pistes dessinées, puis nous affinons celle qui vous ressemble. Le logo est livré en couleur, en noir et en blanc, dans les formats utiles à l’imprimeur comme au web.`,
+    ],
+    projets: ['mediatheque-marguerite-duras', 'basic-food', 'ahlan'],
+  },
+  {
+    id: 'identite',
+    nom: 'Identité visuelle',
+    textes: [
+      `Une identité visuelle va plus loin que le logo : couleurs, typographies, images, mise en page. C’est ce qui rend une marque, un commerce ou un lieu culturel reconnaissable partout où il apparaît, de l’affiche au site internet.`,
+      `En tant que directrice artistique, je construis l’identité autour d’une idée forte, puis je la décline sur tous vos supports. Une charte graphique simple accompagne le projet, pour que chacun puisse l’utiliser sans la trahir. Refonte d’identité ou création complète, à ${site.ville} ou à distance.`,
+    ],
+    projets: ['art-public', 'mediatheque-marguerite-duras', 'musee-afrique-asie', 'basic-food'],
+  },
+  {
+    id: 'print',
+    nom: 'Création print',
+    textes: [
+      `Affiches, flyers, programmes, brochures, livrets, cartes de visite, papeterie, étiquettes et packaging : le papier reste le terrain de jeu favori du studio. Je réalise la mise en page et la conception graphique de vos supports imprimés, en pensant au format, au papier et à l’impression dès le départ.`,
+      `Je prépare des fichiers prêts à imprimer et je peux suivre la fabrication avec l’imprimeur, à ${site.ville} ou ailleurs, pour que le résultat sur papier corresponde à ce que l’on a imaginé à l’écran.`,
+    ],
+    projets: ['art-public', 'musee-afrique-asie', 'mediatheque-marguerite-duras'],
+  },
+];
+---
+
+<Base
+  titre="Prestations"
+  description={`Création de logo, identité visuelle et création print par Louise Bouniol, directrice artistique et graphiste à ${site.ville}.`}
+>
+  <header class="tete" style="--fond:#003bd1;--encre:#fff">
+    <h1 class="lignes">Logo, identité visuelle et print à {site.ville}.</h1>
+  </header>
+
+  <div class="rubriques">
+    {
+      prestations.map((p, i) => (
+        <section class="rubrique" id={p.id}>
+          <h2>
+            <span class="numero">0{i + 1}</span> {p.nom}
+          </h2>
+          <div class="texte">
+            {p.textes.map((t) => <p>{t}</p>)}
+            <p class="exemples">
+              Exemples :{' '}
+              {p.projets.map((id, j) => (
+                <>
+                  {j > 0 && ', '}
+                  <a href={lien(`/projets/${id}/`)}>{titre(id)}</a>
+                </>
+              ))}
+            </p>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <Contact />
+</Base>

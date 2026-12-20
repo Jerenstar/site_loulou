@@ -10,7 +10,9 @@ interface Props {
   partage?: string;
 }
 const { titre, description, partage } = Astro.props;
-const complet = titre ? `${titre}, ${site.nom}` : `${site.nom}, direction artistique à ${site.ville}`;
+const complet = titre ? `${titre}, ${site.nom}` : `${site.nom}, directrice artistique et graphiste à ${site.ville}`;
+// Signale la page en cours dans le menu
+const ici = (chemin: string) => (Astro.url.pathname === lien(chemin) ? 'page' : undefined);
 const [prenom, nom] = site.nom.split(' ');
 const imagePartage = partage && Astro.site ? new URL(partage, Astro.site).href : undefined;
 ---
@@ -37,7 +39,8 @@ const imagePartage = partage && Astro.site ? new URL(partage, Astro.site).href :
     </header>
     <nav class="menu" aria-label="Navigation principale">
       <a href={lien('/#projets')}>Projets</a>
-      <a href={lien('/#a-propos')}>À propos</a>
+      <a href={lien('/prestations/')} aria-current={ici('/prestations/')}>Prestations</a>
+      <a href={lien('/a-propos/')} aria-current={ici('/a-propos/')}>À propos</a>
       <a href={lien('/#contact')}>Contact</a>
       <span class="lieu">{site.studio}, {site.ville}</span>
     </nav>

@@ -1,0 +1,11 @@
+---
+import { site } from '../site';
+---
+
+<section id="contact" class="contact">
+  <h2 class="titre">Contact</h2>
+  <div class="liens">
+    {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+    <a href={site.behance} target="_blank" rel="noopener">Écrire sur Behance <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
